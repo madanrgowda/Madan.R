@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 const GRID_SIZE = 4; // 4x4 = 16 pieces that join cleanly into one seamless portrait
@@ -24,10 +24,10 @@ const PIECES: PieceSpec[] = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, id
     id: idx,
     row,
     col,
-    initialX: dx * 44 + (idx % 2 === 0 ? 10 : -10),
-    initialY: dy * 44 + (idx % 3 === 0 ? -10 : 10),
-    initialRotate: (dx + dy) * 6,
-    delay: 0.05 + (row + col) * 0.055,
+    initialX: dx * 48 + (idx % 2 === 0 ? 12 : -12),
+    initialY: dy * 48 + (idx % 3 === 0 ? -12 : 12),
+    initialRotate: (dx + dy) * 7,
+    delay: 1.18 + (row + col) * 0.06,
   };
 });
 
@@ -42,29 +42,40 @@ export function AnimatedPortrait() {
   const smoothX = useSpring(mouseX, { stiffness: 220, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 220, damping: 24 });
 
-  const rotateY = useTransform(smoothX, [0, 1], [-8, 8]);
-  const rotateX = useTransform(smoothY, [0, 1], [8, -8]);
+  const rotateY = useTransform(smoothX, [0, 1], [-9, 9]);
+  const rotateX = useTransform(smoothY, [0, 1], [9, -9]);
   const glareX = useTransform(smoothX, [0, 1], ['0%', '100%']);
   const glareY = useTransform(smoothY, [0, 1], ['0%', '100%']);
   const glareBackground = useTransform(
     [glareX, glareY],
     ([gx, gy]) =>
-      `radial-gradient(circle at ${gx} ${gy}, rgba(255, 255, 255, 0.28), transparent 55%)`
+      `radial-gradient(circle at ${gx} ${gy}, rgba(255, 255, 255, 0.3), transparent 55%)`
   );
 
   useEffect(() => {
-    const timer = setTimeout(() => setJoined(true), 880);
+    const timer = setTimeout(() => setJoined(true), 2050);
     return () => clearTimeout(timer);
   }, []);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  const updateTiltFromPointer = (clientX: number, clientY: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    mouseX.set((e.clientX - rect.left) / rect.width);
-    mouseY.set((e.clientY - rect.top) / rect.height);
+    const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    mouseX.set(nx);
+    mouseY.set(ny);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    updateTiltFromPointer(e.clientX, e.clientY);
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    setHovered(true);
+    updateTiltFromPointer(e.clientX, e.clientY);
+  };
+
+  const handlePointerEnd = () => {
     setHovered(false);
     mouseX.set(0.5);
     mouseY.set(0.5);
@@ -73,9 +84,12 @@ export function AnimatedPortrait() {
   return (
     <motion.div
       ref={containerRef}
-      onMouseEnter={() => setHovered(true)}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={() => setHovered(true)}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onPointerLeave={handlePointerEnd}
       animate={{ y: [0, -5, 0] }}
       transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
       style={{
@@ -83,7 +97,7 @@ export function AnimatedPortrait() {
         rotateY,
         transformPerspective: 1000,
       }}
-      className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#EBEDDE] transform-gpu will-change-transform"
+      className="relative aspect-square w-full touch-pan-y overflow-hidden rounded-[24px] bg-[#EBEDDE] transform-gpu will-change-transform"
     >
       {/* Seamless full portrait fades in once pieces finish joining and stays crisp on hover */}
       <motion.img
@@ -154,8 +168,8 @@ export function AnimatedPortrait() {
       <motion.div
         aria-hidden="true"
         initial={{ x: '-120%', opacity: 0 }}
-        animate={{ x: '140%', opacity: [0, 0.45, 0] }}
-        transition={{ duration: 1.05, delay: 0.72, ease: 'easeInOut' }}
+        animate={{ x: '140%', opacity: [0, 0.5, 0] }}
+        transition={{ duration: 1.05, delay: 1.9, ease: 'easeInOut' }}
         className="pointer-events-none absolute inset-y-0 z-20 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent"
       />
     </motion.div>

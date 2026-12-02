@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, Download, Mail, Send } from 'lucide-react';
+import { Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
-import { downloadPortfolioResume } from './Navbar';
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -30,10 +29,11 @@ export function Contact() {
     <section id="contact" className="relative z-20 py-8 pb-14 lg:py-11 lg:pb-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 28, filter: 'blur(6px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 40, rotateX: 6, scale: 0.96, filter: 'blur(6px)' }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1200 }}
           className="modern-card relative overflow-hidden rounded-3xl border border-[#D7DDC9] p-7 sm:p-10 lg:p-14"
         >
           <div className="grid gap-12 lg:grid-cols-12">
@@ -102,15 +102,6 @@ export function Contact() {
                     <img src="/icons/github.png" alt="GitHub" className="h-4 w-4 object-contain" />
                     GitHub
                   </a>
-
-                  <button
-                    type="button"
-                    onClick={downloadPortfolioResume}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#D7DDC9] bg-[#EBEDDE] px-5 py-2.5 text-xs font-bold text-[#202D1F] transition-all hover:-translate-y-0.5 hover:bg-[#D7DDC9]"
-                  >
-                    <Download className="h-4 w-4 text-[#2E5B30]" />
-                    Download Resume
-                  </button>
                 </div>
               </div>
             </div>
@@ -118,7 +109,7 @@ export function Contact() {
             <motion.form
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45 }}
               onSubmit={handleSubmit}
               className="space-y-4 rounded-2xl border border-[#E6E3D8] bg-[#FDFBF6] p-6 sm:p-7 lg:col-span-6"

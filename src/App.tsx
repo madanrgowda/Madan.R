@@ -1,4 +1,6 @@
 import { MotionConfig } from 'framer-motion';
+import { CinematicIntro } from './components/CinematicIntro';
+import { ChapterNav } from './components/ChapterNav';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SideDecorations } from './components/SideDecorations';
 import { Navbar } from './components/Navbar';
@@ -15,8 +17,10 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#FDFBF6] text-[#202D1F]">
+        <CinematicIntro />
         <ScrollProgress />
         <SideDecorations />
+        <ChapterNav />
         <Navbar />
         <main className="relative z-10">
           <Hero />

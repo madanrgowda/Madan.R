@@ -17,7 +17,7 @@ export function SectionHeading({
     <motion.div
       initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}
     >

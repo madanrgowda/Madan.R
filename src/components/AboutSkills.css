@@ -20,7 +20,8 @@
     background-color 250ms ease;
 }
 
-.expertise-card:hover {
+.expertise-card:hover,
+.expertise-card:active {
   transform: translateY(-3px);
   background-color: #ffffff;
   border-color: #9fb090;
@@ -56,11 +57,13 @@
   pointer-events: none;
 }
 
-.tech-skill-card:hover::after {
+.tech-skill-card:hover::after,
+.tech-skill-card:active::after {
   transform: translateX(220%) skewX(-18deg);
 }
 
-.tech-skill-card:hover {
+.tech-skill-card:hover,
+.tech-skill-card:active {
   transform: translateY(-5px);
   border-color: #2e5b30;
   background: #ffffff;
@@ -121,11 +124,13 @@
   pointer-events: none;
 }
 
-.bring-card:hover::after {
+.bring-card:hover::after,
+.bring-card:active::after {
   transform: translateX(220%) skewX(-18deg);
 }
 
-.bring-card:hover {
+.bring-card:hover,
+.bring-card:active {
   transform: translateY(-4px);
   border-color: #2e5b30;
   box-shadow: 0 18px 38px -14px rgba(46, 91, 48, 0.22);

@@ -36,10 +36,12 @@ export function WhatIBring() {
             return (
               <motion.article
                 key={item.title}
-                initial={{ opacity: 0, y: 22, scale: 0.97, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 34, rotateX: 8, scale: 0.94, filter: 'blur(4px)' }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, delay: Math.min(idx * 0.06, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformPerspective: 1100 }}
+                whileTap={{ scale: 0.985 }}
                 className="bring-card flex flex-col justify-between rounded-2xl p-5"
               >
                 <div>

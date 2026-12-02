@@ -89,15 +89,23 @@
   pointer-events: none;
 }
 
-.modern-card-hover:hover::after {
+.modern-card-hover:hover::after,
+.modern-card-hover:active::after {
   transform: translateX(220%) skewX(-18deg);
 }
 
-.modern-card-hover:hover {
+.modern-card-hover:hover,
+.modern-card-hover:active {
   border-color: #9fb090;
   box-shadow:
     0 24px 48px -16px rgba(32, 45, 31, 0.16),
     0 10px 24px -10px rgba(46, 91, 48, 0.18);
+}
+
+.modern-card-hover,
+.btn-modern-primary,
+.btn-modern-secondary {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Forest Green Primary Button with Light Sweep */
@@ -129,7 +137,8 @@
   pointer-events: none;
 }
 
-.btn-modern-primary:hover::after {
+.btn-modern-primary:hover::after,
+.btn-modern-primary:active::after {
   left: 135%;
 }
 

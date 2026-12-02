@@ -20,7 +20,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative z-20 py-8 lg:py-11"
+      className="relative z-20 overflow-x-clip py-8 lg:py-11"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <SectionHeading
@@ -45,10 +45,11 @@ export function Experience() {
             {EXPERIENCE_TIMELINE.map((item, idx) => (
               <motion.div
                 key={item.role}
-                initial={{ opacity: 0, x: -24, y: 20, filter: 'blur(5px)' }}
-                whileInView={{ opacity: 1, x: 0, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.65, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, x: -16, y: 32, rotateX: 6, scale: 0.97, filter: 'blur(5px)' }}
+                whileInView={{ opacity: 1, x: 0, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.06 }}
+                transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformPerspective: 1200 }}
                 className="relative"
               >
                 <span

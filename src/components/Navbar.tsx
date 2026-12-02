@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Download } from 'lucide-react';
-import { WHAT_I_BRING, CORE_TECHNOLOGIES, PROFILE } from '../data/portfolioData';
+import { Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#hero', id: 'hero' },
@@ -10,35 +10,6 @@ const NAV_ITEMS = [
   { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
-
-export function downloadPortfolioResume() {
-  const resumeText = [
-    `${PROFILE.name} — ${PROFILE.title}`,
-    `Experience: ${PROFILE.experienceYears} Years`,
-    `Email: ${PROFILE.email}`,
-    `LinkedIn: ${PROFILE.linkedin}`,
-    `GitHub: ${PROFILE.github}`,
-    '',
-    'PROFESSIONAL SUMMARY',
-    PROFILE.summary,
-    '',
-    'CORE TECHNOLOGIES',
-    CORE_TECHNOLOGIES.map((t) => `- ${t}`).join('\n'),
-    '',
-    'WHAT I BRING TO THE TABLE',
-    WHAT_I_BRING.map((c) => `- ${c.title}: ${c.description}`).join('\n'),
-  ].join('\n');
-
-  const blob = new Blob([resumeText], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'Madan_R_Resume.txt';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -109,26 +80,15 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={downloadPortfolioResume}
-            className="btn-modern-primary hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold sm:inline-flex"
-          >
-            <Download className="h-4 w-4" />
-            Resume
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D7DDC9] bg-white text-[#202D1F] md:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D7DDC9] bg-white text-[#202D1F] md:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       <AnimatePresence>
@@ -151,17 +111,6 @@ export function Navbar() {
                   {item.label}
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  downloadPortfolioResume();
-                  setMobileOpen(false);
-                }}
-                className="btn-modern-primary mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
-              >
-                <Download className="h-4 w-4" />
-                Download Resume
-              </button>
             </div>
           </motion.div>
         )}

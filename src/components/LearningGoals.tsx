@@ -30,11 +30,13 @@ export function LearningGoals() {
             return (
               <motion.div
                 key={goal.title}
-                initial={{ opacity: 0, y: 24, scale: 0.96, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 34, rotateX: 8, scale: 0.94, filter: 'blur(4px)' }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, delay: Math.min(idx * 0.06, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformPerspective: 1100 }}
                 whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.985 }}
                 className="modern-card modern-card-hover group flex flex-col justify-between rounded-3xl p-5 sm:p-6"
               >
                 <div>

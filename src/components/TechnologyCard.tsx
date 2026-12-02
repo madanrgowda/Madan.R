@@ -51,14 +51,17 @@ export function TechnologyCard({ skill, index }: TechnologyCardProps) {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 16, scale: 0.96, filter: 'blur(5px)' }}
-      animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: 22, rotateX: 8, scale: 0.95, filter: 'blur(5px)' }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.08 }}
       exit={{ opacity: 0, scale: 0.95, filter: 'blur(4px)' }}
       transition={{
-        duration: 0.4,
-        delay: index * 0.03,
+        duration: 0.45,
+        delay: (index % 3) * 0.05,
         ease: [0.16, 1, 0.3, 1],
       }}
+      style={{ transformPerspective: 900 }}
+      whileTap={{ scale: 0.985 }}
       className="tech-skill-card group flex items-center gap-4 rounded-2xl p-4"
     >
       <div className="tech-skill-icon-well flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl p-1.5">

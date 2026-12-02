@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -15,15 +15,28 @@ import { AnimatedPortrait } from './AnimatedPortrait';
 
 const HERO_METRICS = [
   { icon: Briefcase, value: '3.5+', label: 'Years Experience' },
-  { icon: Layers, value: '15+', label: 'Technologies' },
+  { icon: Layers, value: '13+', label: 'Technologies' },
   { icon: Award, value: 'Enterprise', label: 'Business Apps' },
   { icon: Sparkles, value: 'Always', label: 'Learning & AI' },
 ];
 
 const CINEMATIC_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const CURTAIN_OFFSET = 1.1; // Syncs entrance right as opening curtain parts
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -35,17 +48,23 @@ export function Hero() {
     restDelta: 0.001,
   });
 
-  // Three-plane cinematic depth parallax
-  const textY = useTransform(smoothScroll, [0, 1], [0, 22]);
-  const portraitY = useTransform(smoothScroll, [0, 1], [0, 48]);
-  const pillsY = useTransform(smoothScroll, [0, 1], [0, -18]);
-  const heroOpacity = useTransform(smoothScroll, [0, 0.85], [1, 0.86]);
+  // Dramatic 3-plane cinematic scroll depth on desktop; non-overlapping depth on stacked mobile
+  const textY = useTransform(smoothScroll, [0, 1], [0, isDesktop ? 56 : 12]);
+  const textScale = useTransform(smoothScroll, [0, 1], [1, isDesktop ? 0.94 : 0.985]);
+  const portraitY = useTransform(smoothScroll, [0, 1], [0, isDesktop ? -45 : -10]);
+  const portraitRotate = useTransform(smoothScroll, [0, 1], [0, isDesktop ? -2.5 : -1.5]);
+  const pillsY = useTransform(smoothScroll, [0, 1], [0, isDesktop ? -80 : -8]);
+  const heroOpacity = useTransform(
+    smoothScroll,
+    [0, isDesktop ? 0.9 : 0.96],
+    [1, isDesktop ? 0.25 : 0.55]
+  );
 
   return (
     <section
       ref={heroRef}
       id="hero"
-      className="relative pt-8 pb-10 sm:pt-10 lg:pt-12 lg:pb-12"
+      className="relative overflow-x-clip pt-6 pb-10 sm:pt-10 lg:pt-12 lg:pb-12"
     >
       <HeroBackground />
 
@@ -54,40 +73,45 @@ export function Hero() {
         className="relative z-20 mx-auto w-full max-w-7xl px-6 lg:px-10"
       >
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
-          {/* Left Narrative with Cinematic Title-Sequence Reveal */}
-          <motion.div style={{ y: textY }} className="lg:col-span-6">
+          {/* Left Narrative with Masked Film-Title Sequence Reveal */}
+          <motion.div style={{ y: textY, scale: textScale }} className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.6, ease: CINEMATIC_EASE }}
+              transition={{ duration: 0.6, delay: CURTAIN_OFFSET, ease: CINEMATIC_EASE }}
               className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D7DDC9] bg-[#F9F6EE] px-4 py-1.5 text-sm font-medium text-[#202D1F] shadow-2xs"
             >
               <span aria-hidden="true">👋</span>
               <span>Hello, I&apos;m</span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 28, filter: 'blur(10px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.75, delay: 0.1, ease: CINEMATIC_EASE }}
-              className="font-display text-5xl leading-[1.04] font-bold tracking-tight text-[#202D1F] sm:text-6xl lg:text-[4.35rem]"
-            >
-              {PROFILE.name}
-            </motion.h1>
+            {/* Masked Overflow Headline */}
+            <div className="overflow-hidden py-1">
+              <motion.h1
+                initial={{ y: '115%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={{ duration: 0.8, delay: CURTAIN_OFFSET + 0.08, ease: CINEMATIC_EASE }}
+                className="font-display text-5xl leading-[1.04] font-bold tracking-tight text-[#202D1F] sm:text-6xl lg:text-[4.35rem]"
+              >
+                {PROFILE.name}
+              </motion.h1>
+            </div>
+
+            <div className="mt-2 overflow-hidden">
+              <motion.p
+                initial={{ y: '115%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={{ duration: 0.75, delay: CURTAIN_OFFSET + 0.16, ease: CINEMATIC_EASE }}
+                className="text-xl font-bold text-[#2E5B30] sm:text-2xl"
+              >
+                Power Platform &amp; Full Stack Developer
+              </motion.p>
+            </div>
 
             <motion.p
               initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.65, delay: 0.2, ease: CINEMATIC_EASE }}
-              className="mt-3 text-xl font-bold text-[#2E5B30] sm:text-2xl"
-            >
-              Power Platform &amp; Full Stack Developer
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.7, delay: 0.3, ease: CINEMATIC_EASE }}
+              transition={{ duration: 0.75, delay: CURTAIN_OFFSET + 0.25, ease: CINEMATIC_EASE }}
               className="mt-5 max-w-xl border-l-2 border-[#9FB090] pl-4 text-base leading-relaxed text-[#545A4B] sm:text-[1.04rem]"
             >
               I design and build scalable business solutions using Microsoft Power Platform, Azure and modern web technologies, focused on automation, productivity and real business impact.
@@ -97,7 +121,7 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.65, delay: 0.4, ease: CINEMATIC_EASE }}
+              transition={{ duration: 0.65, delay: CURTAIN_OFFSET + 0.34, ease: CINEMATIC_EASE }}
               className="mt-7 flex flex-wrap items-center gap-3.5"
             >
               <a
@@ -146,11 +170,11 @@ export function Hero() {
                 return (
                   <motion.div
                     key={metric.label}
-                    initial={{ opacity: 0, y: 18, scale: 0.95 }}
+                    initial={{ opacity: 0, y: 22, scale: 0.92 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{
                       duration: 0.55,
-                      delay: 0.48 + idx * 0.07,
+                      delay: CURTAIN_OFFSET + 0.42 + idx * 0.07,
                       ease: CINEMATIC_EASE,
                     }}
                     className="modern-card modern-card-hover rounded-2xl px-3.5 py-3.5 text-center"
@@ -168,19 +192,19 @@ export function Hero() {
 
           {/* Right Column: Framed Portrait + 3 Floating Stack Pills */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 24 }}
+            initial={{ opacity: 0, scale: 0.94, y: 28 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.22, ease: CINEMATIC_EASE }}
-            style={{ y: portraitY }}
+            transition={{ duration: 0.8, delay: CURTAIN_OFFSET + 0.14, ease: CINEMATIC_EASE }}
+            style={{ y: portraitY, rotate: portraitRotate }}
             className="relative lg:col-span-6"
           >
             <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-end">
               {/* Tilted Pale Sage Portrait Frame */}
-              <div className="relative mx-auto w-72 sm:mx-0 sm:w-[19.5rem]">
+              <div className="relative mx-auto mt-7 w-[17.5rem] sm:mx-0 sm:mt-0 sm:w-[19.5rem]">
                 {/* Decorative Dots Grid */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-6 -left-6 grid grid-cols-4 gap-2 opacity-60"
+                  className="absolute top-6 -left-4 grid grid-cols-4 gap-2 opacity-60 sm:-left-6"
                 >
                   {Array.from({ length: 16 }).map((_, i) => (
                     <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#9FB090]" />
@@ -190,13 +214,13 @@ export function Hero() {
                 {/* Soft Rotated Pale Sage Card Backing */}
                 <motion.div
                   aria-hidden="true"
-                  animate={{ rotate: [4, 5.2, 4] }}
+                  animate={{ rotate: [4, 5.5, 4] }}
                   transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
                   className="absolute inset-0 rounded-[28px] bg-[#D7DDC9]"
                 />
 
                 {/* Crisp Animated Pieces Portrait Card */}
-                <div className="relative z-10 overflow-hidden rounded-[26px] border-2 border-[#FFFFFF] bg-[#EBEDDE] shadow-[0_28px_60px_-16px_rgba(32,45,31,0.26)]">
+                <div className="relative z-10 overflow-hidden rounded-[26px] border-2 border-[#FFFFFF] bg-[#EBEDDE] shadow-[0_28px_60px_-16px_rgba(32,45,31,0.28)]">
                   <AnimatedPortrait />
                 </div>
 
@@ -204,8 +228,8 @@ export function Hero() {
                 <motion.div
                   initial={{ opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.65, ease: CINEMATIC_EASE }}
-                  className="pointer-events-none absolute -top-8 -right-4 hidden text-center sm:block"
+                  transition={{ duration: 0.6, delay: CURTAIN_OFFSET + 0.6, ease: CINEMATIC_EASE }}
+                  className="pointer-events-none absolute -top-9 right-0 text-center sm:-top-8 sm:-right-4"
                 >
                   <p className="-rotate-6 font-display text-xs font-semibold text-[#545A4B] italic">
                     Power Platform
@@ -234,21 +258,27 @@ export function Hero() {
                     title: 'Microsoft',
                     sub: 'Power Platform',
                     img: '/icons/power-apps.png',
-                    delay: 0.36,
+                    delay: CURTAIN_OFFSET + 0.34,
                   },
                   {
                     title: 'Azure',
                     sub: 'Cloud',
                     img: '/icons/azure.png',
-                    delay: 0.45,
+                    delay: CURTAIN_OFFSET + 0.44,
+                  },
+                  {
+                    title: 'Full Stack',
+                    sub: 'Development',
+                    img: '/icons/react.png',
+                    delay: CURTAIN_OFFSET + 0.54,
                   },
                 ].map((pill) => (
                   <motion.div
                     key={pill.sub}
-                    initial={{ opacity: 0, x: 24, filter: 'blur(4px)' }}
+                    initial={{ opacity: 0, x: 28, filter: 'blur(5px)' }}
                     animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: pill.delay, ease: CINEMATIC_EASE }}
-                    whileHover={{ x: 5 }}
+                    transition={{ duration: 0.65, delay: pill.delay, ease: CINEMATIC_EASE }}
+                    whileHover={{ x: 6 }}
                     className="modern-card modern-card-hover flex items-center gap-3.5 rounded-2xl px-4 py-3.5"
                   >
                     <img
@@ -262,24 +292,6 @@ export function Hero() {
                     </div>
                   </motion.div>
                 ))}
-
-                <motion.div
-                  initial={{ opacity: 0, x: 24, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                  transition={{ duration: 0.6, delay: 0.54, ease: CINEMATIC_EASE }}
-                  whileHover={{ x: 5 }}
-                  className="modern-card modern-card-hover flex items-center gap-3.5 rounded-2xl px-4 py-3.5"
-                >
-                  <img
-                    src="/icons/react.png"
-                    alt="Full Stack Development"
-                    className="h-8 w-8 shrink-0 object-contain"
-                  />
-                  <div className="leading-tight">
-                    <p className="text-xs font-bold text-[#202D1F]">Full Stack</p>
-                    <p className="text-xs font-medium text-[#545A4B]">Development</p>
-                  </div>
-                </motion.div>
               </motion.div>
             </div>
           </motion.div>

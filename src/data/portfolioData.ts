@@ -68,9 +68,9 @@ export const PROFILE = {
   experienceYears: '3.5+',
   experienceBadge: '3.5+ Years | Low-Code & Pro-Code Development',
   availability: 'Available for Enterprise Architecture, Full Stack & Cloud Roles',
-  email: 'madan.r.dev@outlook.com',
-  linkedin: 'https://www.linkedin.com',
-  github: 'https://github.com',
+  email: 'madangowdar320@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/madan-r-54aa6b161/',
+  github: 'https://github.com/madanrgowda',
   location: 'India · Remote Ready',
 };
 
@@ -168,15 +168,6 @@ export const TECHNICAL_SKILLS: TechnicalSkillItem[] = [
     subCategory: 'Power Platform',
     iconSrc: '/icons/copilot-studio.png',
     iconClass: 'scale-[1.08]',
-  },
-  {
-    id: 'ai-builder',
-    name: 'AI Builder',
-    specialization: 'Document Processing, AI Models',
-    tab: 'Power Platform',
-    subCategory: 'Power Platform',
-    iconSrc: '/icons/ai-builder.png',
-    iconClass: 'scale-[1.32]',
   },
   {
     id: 'dataverse',

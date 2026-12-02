@@ -23,10 +23,11 @@ export function TechnicalSkills() {
     <section id="skills" className="relative z-20 scroll-mt-24 py-8 lg:py-11">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 26, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.15 }}
+          initial={{ opacity: 0, y: 40, rotateX: 6, scale: 0.96, filter: 'blur(6px)' }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }}
+          viewport={{ once: true, amount: 0.04 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1200 }}
           className="about-skills-shell overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10"
         >
           {/* Header + Count Pill */}
