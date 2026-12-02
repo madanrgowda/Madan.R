@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-cream: #fdfbf6;
+  --color-soft-cream: #f9f6ee;
+  --color-light-sage: #ebedde;
+  --color-pale-sage: #d7ddc9;
+  --color-muted-sage: #9fb090;
+  --color-forest: #2e5b30;
+  --color-deep-green: #202d1f;
+  --color-muted-gray: #545a4b;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #fdfbf6;
+    color: #202d1f;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fdfbf6;
+    color: #202d1f;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f9f6ee;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d7ddc9;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e5b30;
+  }
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-tech {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* Soft Cream & White Modern Elevated Card with Cinematic Sheen */
+.modern-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f9f6ee 100%);
+  border: 1px solid #e6e3d8;
+  box-shadow:
+    0 2px 6px rgba(32, 45, 31, 0.03),
+    0 12px 28px -14px rgba(32, 45, 31, 0.09);
+}
+
+.modern-card-hover {
+  transition:
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modern-card-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.modern-card-hover:hover::after {
+  transform: translateX(220%) skewX(-18deg);
+}
+
+.modern-card-hover:hover {
+  border-color: #9fb090;
+  box-shadow:
+    0 24px 48px -16px rgba(32, 45, 31, 0.16),
+    0 10px 24px -10px rgba(46, 91, 48, 0.18);
+}
+
+/* Forest Green Primary Button with Light Sweep */
+.btn-modern-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #356738 0%, #264c28 100%);
+  color: #ffffff;
+  border: 1px solid #254b27;
+  box-shadow: 0 10px 24px -6px rgba(46, 91, 48, 0.45);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.btn-modern-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-modern-primary:hover::after {
+  left: 135%;
+}
+
+.btn-modern-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(46, 91, 48, 0.55);
+  filter: brightness(1.06);
+}
+
+.btn-modern-secondary {
+  background: #ffffff;
+  color: #202d1f;
+  border: 1px solid #d7ddc9;
+  box-shadow: 0 2px 8px rgba(32, 45, 31, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-modern-secondary:hover {
+  transform: translateY(-2px);
+  border-color: #2e5b30;
+  background-color: #f9f6ee;
+  color: #2e5b30;
+  box-shadow: 0 10px 22px -10px rgba(46, 91, 48, 0.2);
+}
+
+/* Soft Cinematic Edge Vignette */
+.cinematic-vignette {
+  background: radial-gradient(
+    ellipse 88% 84% at 50% 45%,
+    transparent 68%,
+    rgba(32, 45, 31, 0.045) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

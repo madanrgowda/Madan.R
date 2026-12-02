@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" fill="none">
+  <defs>
+    <!-- Warm Ivory to Soft Cream Canvas -->
+    <radialGradient id="creamCanvas" cx="50%" cy="48%" r="72%">
+      <stop offset="0%" stop-color="#FDFBF6" />
+      <stop offset="68%" stop-color="#FCF9F2" />
+      <stop offset="100%" stop-color="#F9F6EE" />
+    </radialGradient>
+
+    <!-- Flowing Sage Wave Gradients -->
+    <linearGradient id="sageWaveLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBEDDE" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#D7DDC9" stop-opacity="0.62" />
+    </linearGradient>
+
+    <linearGradient id="sageWaveDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7DDC9" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#9FB090" stop-opacity="0.34" />
+    </linearGradient>
+
+    <!-- Botanical Leaf Gradients -->
+    <linearGradient id="leafUpper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9BB486" />
+      <stop offset="55%" stop-color="#6D8F59" />
+      <stop offset="100%" stop-color="#4A6B3B" />
+    </linearGradient>
+
+    <linearGradient id="leafHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B1C89C" />
+      <stop offset="100%" stop-color="#698B56" />
+    </linearGradient>
+
+    <linearGradient id="leafShadowed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7FA06C" />
+      <stop offset="100%" stop-color="#3E5D31" />
+    </linearGradient>
+
+    <!-- Soft Natural Drop Shadow for Leaves -->
+    <filter id="leafDropShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="8" dy="14" stdDeviation="14" flood-color="#202D1F" flood-opacity="0.11" />
+    </filter>
+  </defs>
+
+  <!-- 1. Base Warm Cream Canvas -->
+  <rect width="3840" height="2160" fill="url(#creamCanvas)" />
+
+  <!-- 2. Top-Right Layered Flowing Sage Waves -->
+  <path
+    d="M2780 0 C2940 230, 3210 215, 3440 345 C3620 445, 3730 590, 3840 680 L3840 0 Z"
+    fill="url(#sageWaveLight)"
+  />
+  <path
+    d="M3100 0 C3240 160, 3490 190, 3660 320 C3750 390, 3805 460, 3840 530 L3840 0 Z"
+    fill="url(#sageWaveDeep)"
+    opacity="0.72"
+  />
+  <path
+    d="M3400 0 C3520 105, 3680 140, 3840 270 L3840 0 Z"
+    fill="#D7DDC9"
+    opacity="0.55"
+  />
+
+  <!-- 3. Left-Edge Subtle Sage Contour (tucked strictly along far-left edge) -->
+  <path
+    d="M0 440 C78 510, 128 625, 118 765 C108 900, 52 990, 0 1055 Z"
+    fill="url(#sageWaveLight)"
+    opacity="0.85"
+  />
+
+  <!-- 4. Bottom-Left Overlapping Soft Sage Hills (tucked cleanly in outer corner) -->
+  <path
+    d="M0 1490 C185 1530, 345 1680, 540 1860 C690 1995, 790 2085, 890 2160 L0 2160 Z"
+    fill="url(#sageWaveLight)"
+  />
+  <path
+    d="M0 1710 C170 1705, 330 1805, 485 1965 C580 2055, 650 2115, 740 2160 L0 2160 Z"
+    fill="url(#sageWaveDeep)"
+    opacity="0.78"
+  />
+  <path
+    d="M0 1925 C135 1925, 270 2005, 415 2160 L0 2160 Z"
+    fill="#D7DDC9"
+    opacity="0.6"
+  />
+
+  <!-- 5. Bottom-Right Soft Sage Wave -->
+  <path
+    d="M2540 2160 C2740 2000, 3000 1940, 3220 1780 C3450 1610, 3640 1500, 3840 1450 L3840 2160 Z"
+    fill="url(#sageWaveLight)"
+  />
+  <path
+    d="M2940 2160 C3120 2030, 3350 1965, 3560 1830 C3680 1755, 3770 1685, 3840 1635 L3840 2160 Z"
+    fill="url(#sageWaveDeep)"
+    opacity="0.65"
+  />
+
+  <!-- 6. Two Subtle Muted Sage 4x4 Dotted-Grid Patterns -->
+  <g fill="#9FB090" opacity="0.54">
+    <circle cx="2280" cy="110" r="4.5" /><circle cx="2324" cy="110" r="4.5" /><circle cx="2368" cy="110" r="4.5" /><circle cx="2412" cy="110" r="4.5" />
+    <circle cx="2280" cy="154" r="4.5" /><circle cx="2324" cy="154" r="4.5" /><circle cx="2368" cy="154" r="4.5" /><circle cx="2412" cy="154" r="4.5" />
+    <circle cx="2280" cy="198" r="4.5" /><circle cx="2324" cy="198" r="4.5" /><circle cx="2368" cy="198" r="4.5" /><circle cx="2412" cy="198" r="4.5" />
+    <circle cx="2280" cy="242" r="4.5" /><circle cx="2324" cy="242" r="4.5" /><circle cx="2368" cy="242" r="4.5" /><circle cx="2412" cy="242" r="4.5" />
+  </g>
+
+  <g fill="#9FB090" opacity="0.5">
+    <circle cx="3620" cy="1150" r="4.5" /><circle cx="3664" cy="1150" r="4.5" /><circle cx="3708" cy="1150" r="4.5" /><circle cx="3752" cy="1150" r="4.5" />
+    <circle cx="3620" cy="1194" r="4.5" /><circle cx="3664" cy="1194" r="4.5" /><circle cx="3708" cy="1194" r="4.5" /><circle cx="3752" cy="1194" r="4.5" />
+    <circle cx="3620" cy="1238" r="4.5" /><circle cx="3664" cy="1238" r="4.5" /><circle cx="3708" cy="1238" r="4.5" /><circle cx="3752" cy="1238" r="4.5" />
+    <circle cx="3620" cy="1282" r="4.5" /><circle cx="3664" cy="1282" r="4.5" /><circle cx="3708" cy="1282" r="4.5" /><circle cx="3752" cy="1282" r="4.5" />
+  </g>
+
+  <!-- 7. Top-Left Realistic Botanical Branch & Leaves (kept tight to outer left edge) -->
+  <g filter="url(#leafDropShadow)" transform="scale(0.76)">
+    <path
+      d="M-10 -10 C82 78, 165 170, 270 330"
+      stroke="#557745"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M95 10 C165 28, 250 40, 355 46"
+      stroke="#5A7C4A"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+
+    <g transform="translate(335, 44) rotate(12)">
+      <path d="M-70 0 C-32 -34, 32 -32, 80 0 C32 32, -32 34, -70 0 Z" fill="url(#leafHighlight)" />
+      <path d="M-65 0 Q5 -3, 75 0" stroke="#DCE7CD" stroke-width="2" stroke-opacity="0.65" />
+    </g>
+
+    <g transform="translate(225, 82) rotate(28)">
+      <path d="M-74 0 C-35 -35, 35 -33, 84 0 C35 33, -35 35, -74 0 Z" fill="url(#leafUpper)" />
+      <path d="M-68 0 Q6 -2, 78 0" stroke="#DCE7CD" stroke-width="2" stroke-opacity="0.6" />
+    </g>
+
+    <g transform="translate(96, 134) rotate(82)">
+      <path d="M-78 0 C-36 -35, 36 -33, 86 0 C36 33, -36 35, -78 0 Z" fill="url(#leafShadowed)" />
+      <path d="M-72 0 Q6 -2, 80 0" stroke="#C8D9B8" stroke-width="2" stroke-opacity="0.55" />
+    </g>
+
+    <g transform="translate(185, 200) rotate(52)">
+      <path d="M-80 0 C-38 -36, 38 -34, 90 0 C38 34, -38 36, -80 0 Z" fill="url(#leafHighlight)" />
+      <path d="M-74 0 Q6 -2, 84 0" stroke="#E0ECD2" stroke-width="2.2" stroke-opacity="0.65" />
+    </g>
+
+    <g transform="translate(295, 168) rotate(16)">
+      <path d="M-76 0 C-35 -34, 35 -32, 84 0 C35 32, -35 34, -76 0 Z" fill="url(#leafUpper)" />
+      <path d="M-70 0 Q6 -2, 78 0" stroke="#DCE7CD" stroke-width="2" stroke-opacity="0.6" />
+    </g>
+
+    <g transform="translate(168, 315) rotate(94)">
+      <path d="M-70 0 C-33 -32, 33 -30, 78 0 C33 30, -33 32, -70 0 Z" fill="url(#leafShadowed)" />
+      <path d="M-64 0 Q5 -2, 72 0" stroke="#C8D9B8" stroke-width="1.8" stroke-opacity="0.55" />
+    </g>
+
+    <g transform="translate(280, 368) rotate(68)">
+      <path d="M-78 0 C-36 -34, 36 -32, 86 0 C36 32, -36 34, -78 0 Z" fill="url(#leafHighlight)" />
+      <path d="M-72 0 Q6 -2, 80 0" stroke="#E0ECD2" stroke-width="2" stroke-opacity="0.65" />
+    </g>
+  </g>
+
+  <!-- 8. Bottom-Right Realistic Botanical Branch & Leaves -->
+  <g filter="url(#leafDropShadow)">
+    <path
+      d="M3850 2170 C3765 2055, 3675 1945, 3575 1805"
+      stroke="#557745"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M3845 1995 C3760 1955, 3685 1925, 3610 1908"
+      stroke="#5D804D"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+
+    <g transform="translate(3600, 1815) rotate(-112)">
+      <path d="M-78 0 C-36 -34, 36 -32, 86 0 C36 32, -36 34, -78 0 Z" fill="url(#leafHighlight)" />
+      <path d="M-72 0 Q6 -2, 80 0" stroke="#E0ECD2" stroke-width="2" stroke-opacity="0.65" />
+    </g>
+
+    <g transform="translate(3585, 1905) rotate(-162)">
+      <path d="M-82 0 C-38 -36, 38 -34, 88 0 C38 34, -38 36, -82 0 Z" fill="url(#leafUpper)" />
+      <path d="M-76 0 Q6 -2, 82 0" stroke="#DCE7CD" stroke-width="2" stroke-opacity="0.6" />
+    </g>
+
+    <g transform="translate(3745, 1845) rotate(-84)">
+      <path d="M-74 0 C-34 -32, 34 -30, 82 0 C34 30, -34 32, -74 0 Z" fill="url(#leafShadowed)" />
+      <path d="M-68 0 Q5 -2, 76 0" stroke="#C8D9B8" stroke-width="1.8" stroke-opacity="0.55" />
+    </g>
+
+    <g transform="translate(3680, 2015) rotate(-138)">
+      <path d="M-80 0 C-38 -36, 38 -34, 88 0 C38 34, -38 36, -80 0 Z" fill="url(#leafHighlight)" />
+      <path d="M-74 0 Q6 -2, 82 0" stroke="#E0ECD2" stroke-width="2" stroke-opacity="0.65" />
+    </g>
+
+    <g transform="translate(3655, 2090) rotate(-174)">
+      <path d="M-72 0 C-34 -32, 34 -30, 80 0 C34 30, -34 32, -72 0 Z" fill="url(#leafShadowed)" />
+      <path d="M-66 0 Q5 -2, 74 0" stroke="#C8D9B8" stroke-width="1.8" stroke-opacity="0.55" />
+    </g>
+  </g>
+</svg>
